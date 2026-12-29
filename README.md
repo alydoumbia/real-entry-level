@@ -40,7 +40,7 @@ Many large companies use other hiring systems and aren't covered. Software reads
 | Company | Role | Location | Posted |
 |---|---|---|---|
 | SpaceX | [Design Verification Engineer (Silicon Engineering)](https://boards.greenhouse.io/spacex/jobs/8971638002?gh_jid=8971638002) | Austin, TX (+2 more) | 2026-12-29 |
-| SpaceX | [DFT Engineer (Silicon Engineering)](https://boards.greenhouse.io/spacex/jobs/9000974002?gh_jid=9000974002) | Austin, TX (+1 more) | 2026-12-29 |
+| SpaceX | [DFT Engineer (Silicon Engineering)](https://boards.greenhouse.io/spacex/jobs/9000996002?gh_jid=9000996002) | Palo Alto, CA (+1 more) | 2026-12-29 |
 | SpaceX | [RFIC Engineer (Starshield Silicon)](https://boards.greenhouse.io/spacex/jobs/9001199002?gh_jid=9001199002) | Hawthorne, CA | 2026-12-29 |
 | Rocket Lab Corporation | [Electrical Engineer I](https://job-boards.greenhouse.io/rocketlab/jobs/8241866003) | Tempe, AZ | 2026-12-29 |
 | Verkada | [Backend Engineer - Intercom](https://job-boards.greenhouse.io/verkada/jobs/5328023007) | San Mateo, CA United States | 2026-12-28 |
@@ -62,9 +62,9 @@ Many large companies use other hiring systems and aren't covered. Software reads
 | Anduril Industries | [Associate Systems Security Engineer, Program Protection](https://boards.greenhouse.io/andurilindustries/jobs/5330155007?gh_jid=5330155007) | Costa Mesa, California, United States | 2026-12-17 |
 | Twitch | [Software Engineer I, Creator Monetization](https://job-boards.greenhouse.io/twitch/jobs/8986120002) | San Francisco, CA | 2026-12-17 |
 | Lyft | [Data Scientist, Algorithms - Integrity & Identity](https://app.careerpuck.com/job-board/lyft/job/8986952002?gh_jid=8986952002) | San Francisco, CA | 2026-12-16 |
-| SpaceX | [Software Security Engineer, Access Control and Secrets (Starlink)](https://boards.greenhouse.io/spacex/jobs/8989836002?gh_jid=8989836002) | Redmond, WA (+1 more) | 2026-12-16 |
+| SpaceX | [Software Security Engineer, Access Control and Secrets (Starlink)](https://boards.greenhouse.io/spacex/jobs/8989833002?gh_jid=8989833002) | Hawthorne, CA (+1 more) | 2026-12-16 |
 | SpaceX | [Full Stack Software Engineer (CI/CD)](https://boards.greenhouse.io/spacex/jobs/8987261002?gh_jid=8987261002) | Hawthorne, CA | 2026-12-15 |
-| SpaceX | [Hardware Test Engineer (Starlink)](https://boards.greenhouse.io/spacex/jobs/8975383002?gh_jid=8975383002) | Redmond, WA | 2026-12-15 |
+| SpaceX | [Hardware Test Engineer (Starlink)](https://boards.greenhouse.io/spacex/jobs/8565090002?gh_jid=8565090002) | Redmond, WA | 2026-12-15 |
 | SpaceX | [Software Engineer, Ground Network Systems (Starlink)](https://boards.greenhouse.io/spacex/jobs/8985662002?gh_jid=8985662002) | Redmond, WA | 2026-12-15 |
 | Roblox | [[2027] Engine Software Engineer, Early Career](https://careers.roblox.com/jobs/8435831?gh_jid=8435831) | San Mateo, CA, United States | 2026-12-15 |
 | Roblox | [[2027] Frontend Software Engineer, Early Career](https://careers.roblox.com/jobs/8430269?gh_jid=8430269) | San Mateo, CA, United States | 2026-12-15 |
@@ -105,23 +105,23 @@ Many large companies use other hiring systems and aren't covered. Software reads
 | Verkada | [Embedded Software Engineer - University Graduate 2027](https://job-boards.greenhouse.io/verkada/jobs/5298961007) | San Mateo, CA United States | 2026-12-01 |
 | SpaceX | [GNC Software Engineer (Starship)](https://boards.greenhouse.io/spacex/jobs/8967666002?gh_jid=8967666002) | Starbase, TX | 2026-12-01 |
 | SpaceX | [Supervisor, Hardware Reliability (Starlink)](https://boards.greenhouse.io/spacex/jobs/8967074002?gh_jid=8967074002) | Bastrop, TX | 2026-12-01 |
-| SpaceX | [Infrastructure Engineer (Starlink)](https://boards.greenhouse.io/spacex/jobs/8966178002?gh_jid=8966178002) | Palo Alto, CA (+2 more) | 2026-11-30 |
+| SpaceX | [Infrastructure Engineer (Starlink)](https://boards.greenhouse.io/spacex/jobs/8966181002?gh_jid=8966181002) | Redmond, WA (+2 more) | 2026-11-30 |
 | SpaceX | [Mechanical Engineer, Data Center Infrastructure](https://boards.greenhouse.io/spacex/jobs/8962642002?gh_jid=8962642002) | Memphis, TN | 2026-11-30 |
 | SpaceX | [Reliability Engineer, Data Center Infrastructure](https://boards.greenhouse.io/spacex/jobs/8962644002?gh_jid=8962644002) | Memphis, TN | 2026-11-30 |
-| SpaceX | [Site Reliability Engineer, Observability (Starlink)](https://boards.greenhouse.io/spacex/jobs/8959037002?gh_jid=8959037002) | Redmond, WA (+3 more) | 2026-11-30 |
+| SpaceX | [Site Reliability Engineer, Observability (Starlink)](https://boards.greenhouse.io/spacex/jobs/8959018002?gh_jid=8959018002) | Hawthorne, CA (+3 more) | 2026-11-30 |
 | SpaceX | [Software Engineer, Ads Product](https://boards.greenhouse.io/spacex/jobs/8946067002?gh_jid=8946067002) | Palo Alto, CA | 2026-11-30 |
-| SpaceX | [Software Engineer, Kernels/CUDA (C++)](https://boards.greenhouse.io/spacex/jobs/8955830002?gh_jid=8955830002) | Seattle, WA (+1 more) | 2026-11-30 |
-| SpaceX | [Software Engineer, Linux Kernel](https://boards.greenhouse.io/spacex/jobs/8966030002?gh_jid=8966030002) | Palo Alto, CA (+1 more) | 2026-11-30 |
-| SpaceX | [Software Engineer, Training/Inference (C++)](https://boards.greenhouse.io/spacex/jobs/8955832002?gh_jid=8955832002) | Seattle, WA (+1 more) | 2026-11-30 |
-| SpaceX | [Wireless Firmware Engineer (Starlink Mobile)](https://boards.greenhouse.io/spacex/jobs/8965841002?gh_jid=8965841002) | Redmond, WA (+1 more) | 2026-11-30 |
-| SpaceX | [Wireless Software Engineer (Starlink)](https://boards.greenhouse.io/spacex/jobs/8962922002?gh_jid=8962922002) | Palo Alto, CA (+1 more) | 2026-11-30 |
+| SpaceX | [Software Engineer, Kernels/CUDA (C++)](https://boards.greenhouse.io/spacex/jobs/8946226002?gh_jid=8946226002) | Palo Alto, CA (+1 more) | 2026-11-30 |
+| SpaceX | [Software Engineer, Linux Kernel](https://boards.greenhouse.io/spacex/jobs/8946077002?gh_jid=8946077002) | Seattle, WA (+1 more) | 2026-11-30 |
+| SpaceX | [Software Engineer, Training/Inference (C++)](https://boards.greenhouse.io/spacex/jobs/8946228002?gh_jid=8946228002) | Palo Alto, CA (+1 more) | 2026-11-30 |
+| SpaceX | [Wireless Firmware Engineer (Starlink Mobile)](https://boards.greenhouse.io/spacex/jobs/8965830002?gh_jid=8965830002) | Palo Alto, CA (+1 more) | 2026-11-30 |
+| SpaceX | [Wireless Software Engineer (Starlink)](https://boards.greenhouse.io/spacex/jobs/8966313002?gh_jid=8966313002) | Redmond, WA (+1 more) | 2026-11-30 |
 | SpaceX | [Network Software Integration Engineer (Starlink)](https://boards.greenhouse.io/spacex/jobs/8962680002?gh_jid=8962680002) | Redmond, WA | 2026-11-25 |
 | SpaceX | [Software Engineer, Beam Planning (Starlink)](https://boards.greenhouse.io/spacex/jobs/8962728002?gh_jid=8962728002) | Redmond, WA (+1 more) | 2026-11-25 |
 | SpaceX | [Software Engineer, C++ (Starlink)](https://boards.greenhouse.io/spacex/jobs/8938571002?gh_jid=8938571002) | Palo Alto, CA (+1 more) | 2026-11-25 |
 | SpaceX | [Software Engineer, Flight Software (Starship)](https://boards.greenhouse.io/spacex/jobs/8802854002?gh_jid=8802854002) | Starbase, TX (+2 more) | 2026-11-25 |
 | SpaceX | [Software Engineer, High Performance Computing (Starlink)](https://boards.greenhouse.io/spacex/jobs/8962753002?gh_jid=8962753002) | Palo Alto, CA (+1 more) | 2026-11-25 |
 | SpaceX | [Software Engineer, Low Latency Computing (Starlink)](https://boards.greenhouse.io/spacex/jobs/8962757002?gh_jid=8962757002) | Palo Alto, CA (+1 more) | 2026-11-25 |
-| SpaceX | [Software Engineer, Starlink Network](https://boards.greenhouse.io/spacex/jobs/8938574002?gh_jid=8938574002) | Redmond, WA (+1 more) | 2026-11-25 |
+| SpaceX | [Software Engineer, Starlink Network](https://boards.greenhouse.io/spacex/jobs/8938556002?gh_jid=8938556002) | Palo Alto, CA (+1 more) | 2026-11-25 |
 | SpaceX | [Security Engineer (Detection Engineering)](https://boards.greenhouse.io/spacex/jobs/8959556002?gh_jid=8959556002) | Palo Alto, CA | 2026-11-24 |
 | SpaceX | [Software Engineer, Ground Network (Starlink)](https://boards.greenhouse.io/spacex/jobs/8958880002?gh_jid=8958880002) | Redmond, WA | 2026-11-23 |
 | Roblox | [Software Engineer, Data Tooling](https://careers.roblox.com/jobs/8395051?gh_jid=8395051) | San Mateo, CA, United States | 2026-11-23 |
@@ -138,7 +138,7 @@ Many large companies use other hiring systems and aren't covered. Software reads
 | Formlabs | [Embedded Software Engineer - Entry Level](https://careers.formlabs.com/job/8402093/apply/?gh_jid=8402093) | Boston, MA | 2026-11-19 |
 | SpaceX | [Backend Software Engineer, GNC (Starlink)](https://boards.greenhouse.io/spacex/jobs/8753321002?gh_jid=8753321002) | Redmond, WA | 2026-11-18 |
 | SpaceX | [Software Engineer, Alerts (Starlink)](https://boards.greenhouse.io/spacex/jobs/8948735002?gh_jid=8948735002) | Redmond, WA | 2026-11-18 |
-| SpaceX | [Software Engineer, Design Software (Starship)](https://boards.greenhouse.io/spacex/jobs/8950626002?gh_jid=8950626002) | Starbase, TX (+1 more) | 2026-11-18 |
+| SpaceX | [Software Engineer, Design Software (Starship)](https://boards.greenhouse.io/spacex/jobs/8949395002?gh_jid=8949395002) | Hawthorne, CA (+1 more) | 2026-11-18 |
 
 ### Internships
 | Company | Role | Location | Posted |
@@ -175,7 +175,7 @@ Many large companies use other hiring systems and aren't covered. Software reads
 | Lightmatter | [Electrical Engineering Intern - Summer 2027](https://boards.greenhouse.io/lightmatter/jobs/5473816008?gh_jid=5473816008) | Boston, MA | 2026-11-12 |
 | Lightmatter | [Electrical Engineering Intern – Summer 2027](https://boards.greenhouse.io/lightmatter/jobs/5479814008?gh_jid=5479814008) | Mountain View, CA | 2026-11-12 |
 | Zoox | [Data Scientist Intern [Summer 2027]](https://jobs.lever.co/zoox/0f42ac76-3821-4805-8b59-446477d1e1db) | Foster City, CA | 2026-11-12 |
-| Lightmatter | [Analog Engineering Intern - Summer 2027](https://boards.greenhouse.io/lightmatter/jobs/5473749008?gh_jid=5473749008) | Mountain View, CA (+1 more) | 2026-11-11 |
+| Lightmatter | [Analog Engineering Intern - Summer 2027](https://boards.greenhouse.io/lightmatter/jobs/5475081008?gh_jid=5475081008) | Boston, MA; Mountain View, CA (+1 more) | 2026-11-11 |
 | Riot Games | [Machine Learning Engineering Intern (Masters/PhD) - Summer 2027](https://www.riotgames.com/en/work-with-us/job/8356771?gh_jid=8356771) | Los Angeles, USA | 2026-11-11 |
 | Astranis | [Embedded Software Developer, Network/Payload Intern (Summer 2027)](https://job-boards.greenhouse.io/astranis/jobs/4704569006) | San Francisco | 2026-11-10 |
 | Riot Games | [Data Engineering Intern - Summer 2027](https://www.riotgames.com/en/work-with-us/job/8356716?gh_jid=8356716) | Los Angeles, USA | 2026-11-10 |
