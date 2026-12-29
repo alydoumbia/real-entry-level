@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Real Entry Level</title>
+<meta name="claude:search" content="A job site for students and new graduates that lists tech jobs and internships open to people with little experience, and ranks companies by how much of their hiring that covers. A person can add a resume, which is read in the browser, and see jobs scored by region, experience and skills. Dark plum page with rose bars, filters and a job board list.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#1a0f1f;--up:#271830;--line:#49344f;--ink:#fff;--dim:#c3b2cf;--rose:#ff8fa3;--dusk:#8f7aa8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;line-height:1.05;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:18px;line-height:1.3;margin:0}p{margin:0}a{color:var(--rose)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:6px;padding:0 16px;border:1px solid var(--line);background:none}
+button.main{background:var(--rose);border-color:var(--rose);color:#1a0f1f;font-weight:600}
+input,select,textarea{min-height:44px;width:100%;background:var(--bg);border:1px solid var(--dusk);border-radius:6px;padding:8px 10px}
+label{font-size:14px;color:var(--dim)}label>input,label>select{display:block;margin-top:4px;color:var(--ink);font-size:16px}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}[hidden]{display:none!important}
+.band{max-width:1240px;margin:auto;padding:clamp(24px,4vw,52px) max(4vw,16px)}.note{font-size:14px;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#sample{background:var(--rose);color:#1a0f1f;text-align:center;padding:8px 16px;font-weight:600;font-size:15px}
+#top{display:grid;gap:clamp(24px,4vw,56px)}
+h1{font-size:clamp(34px,5.4vw,52px);max-width:15ch}
+.lede{margin-top:14px;color:var(--dim);max-width:46ch}
+#drop{background:var(--up);border:2px dashed var(--dusk);border-radius:10px;padding:22px}
+#drop.over{border-color:var(--rose)}#drop h2{font-size:26px}
+#drop .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 10px}
+#file{position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0}
+#paste textarea{height:140px;margin:6px 0 10px}#msg{color:var(--rose);font-size:15px}#msg:not(:empty){margin-top:8px}
+@media(min-width:860px){#top{grid-template-columns:1.1fr 1fr;align-items:center}}
+</style>
+<div id="sample" hidden>Preview with invented companies and postings</div>
+<header class="band" id="top">
+  <div>
+    <h1>Tech jobs and internships you can actually get</h1>
+    <p class="lede">We read every posting for the experience it asks for and keep the ones open to students and new grads.</p>
+  </div>
+  <section id="drop" aria-labelledby="dt">
+    <h2 id="dt">Match my resume</h2>
+    <div class="row"><button class="main" id="pick">Choose file</button><button id="openpaste">Paste text</button><button id="demo">Try a sample</button></div>
+    <input type="file" id="file" accept=".pdf,.docx,.txt,.md" aria-label="Resume file" tabindex="-1">
+    <div id="paste" hidden><label for="text">Resume text</label><textarea id="text"></textarea><button class="main" id="usepaste">Match</button></div>
+    <p class="note">PDF, Word or text. Your resume is read in this browser and never uploaded or saved.</p>
+    <p id="msg" role="status"></p>
+  </section>
+</header>
+
+<style>
+#me{background:var(--up)}#me .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:18px 0 12px}
+#mehead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{min-height:44px;padding:0 12px;border-radius:22px;border-color:var(--dusk);font-size:15px}.chip span{color:var(--rose);margin-left:6px}
+</style>
+<section id="me" hidden aria-labelledby="mt"><div class="band">
+  <div id="mehead"><h2 id="mt">What we read</h2><button id="clear">Remove resume</button></div>
+  <div class="grid">
+    <label>Region<select id="myregion"></select></label>
+    <label>Years of tech experience<input id="myyears" type="number" min="0" max="20" step="0.5" inputmode="decimal"></label>
+    <label>Add a skill<input id="addskill" list="skilllist" placeholder="Python"></label><datalist id="skilllist"></datalist>
+  </div>
+  <p class="note" id="how"></p>
+  <div class="chips" id="myskills" aria-label="Your skills, select one to remove it"></div>
+</div></section>
+
+<style>
+#jobs .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:20px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+#returnbox:not([hidden]){display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-size:16px;color:var(--ink)}#returnbox input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--rose)}
+.term{display:block;font:600 16px/1.3 Inter,sans-serif;letter-spacing:0;padding-top:2px}
+#count{margin:0 0 6px;color:var(--dim)}
+#list{list-style:none;margin:0;padding:0}
+#list li{display:grid;grid-template-columns:76px 1fr auto;gap:6px 18px;padding:20px 0;border-top:1px solid var(--line);align-items:start}
+.big{font-size:44px;color:var(--rose)}.big small{display:block;font:400 13px/1.3 Inter,sans-serif;color:var(--dim);letter-spacing:0;margin-top:4px}
+.why{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:6px;font-size:15px}.why span::before{content:"✓ ";color:var(--rose)}.why .no{color:var(--dim)}.why .no::before{content:"– "}
+blockquote{margin:8px 0 0;padding:0;font-size:15px;color:var(--rose)}
+.sk{font-size:14px;color:var(--dim);margin-top:6px}.sk b{color:var(--ink);font-weight:600}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--rose);text-decoration:none;font-weight:600}
+#more{margin-top:16px}
+@media(max-width:600px){#list li{grid-template-columns:60px 1fr;gap:6px 12px}#list .act{grid-column:2}.big{font-size:36px}}
+</style>
+<main class="band" id="jobs">
+  <h2 id="jt">Jobs</h2>
+  <div class="filters">
+    <label>Search<input id="q" type="search" placeholder="Title or company"></label>
+    <label>Region<select id="region"></select></label>
+    <label>Field<select id="field"><option value="">All fields</option><option>Software</option><option>Hardware</option><option>ML and data</option></select></label>
+  </div>
+  <div class="tabs" role="group" aria-label="Experience asked for">
+    <button data-v="grad" aria-pressed="true">New grad</button><button data-v="intern" aria-pressed="false">Internships</button><button data-v="stretch" aria-pressed="false">Asks for 2 years</button>
+  </div>
+  <label id="returnbox" hidden><input type="checkbox" id="noreturn"> Hide internships that require returning to school</label>
+  <p id="count" style="margin-top:16px" role="status">Loading jobs</p>
+  <ul id="list"></ul>
+  <button id="more" hidden>Show more</button>
+</main>
+
+<style>
+#rank{background:var(--up)}#rank .in{display:grid;gap:28px}
+#key{font-size:clamp(64px,9vw,84px);color:var(--rose)}#board{display:grid;gap:2px}
+#board button{display:grid;grid-template-columns:minmax(84px,170px) 1fr 88px 44px;gap:12px;align-items:center;border:0;padding:0 6px;text-align:left;width:100%}
+.heads{display:grid;grid-template-columns:1fr 88px 44px;gap:12px;padding:0 6px;text-align:right;align-items:end}
+#board button:hover{background:var(--bg)}#board i{display:block;height:18px;background:var(--line);position:relative}
+#board i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--rose)}#board span:nth-of-type(n+2){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){#board button{grid-template-columns:1fr 88px 44px;gap:2px 12px;padding-block:8px}#board i{grid-area:2/1/3/-1;height:10px}}
+@media(min-width:860px){#rank .in{grid-template-columns:320px 1fr}}
+</style>
+<section id="rank" aria-labelledby="rt"><div class="band in">
+  <div><h2 id="rt">Who hires new grads?</h2><div class="big" id="key" style="margin:18px 0 8px"></div><p>companies have no US tech job that says 0 to 1 years of experience is enough.</p>
+  <p class="note" style="margin-top:14px">Counts US tech job titles, with internships listed separately. A posting that never states a level isn't counted. Companies need at least 10 tech jobs to be ranked. Software reads the postings, so some will be wrong. Select a company to see its jobs.</p></div>
+  <div><div class="heads note"><span></span><span>New grad</span><span>Intern</span></div><div id="board"></div></div>
+</div></section>
+<footer class="band note" id="foot"></footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+ "greenhouse": ["stripe", "airbnb", "figma", "coinbase", "databricks", "cloudflare", "robinhood", "lyft", "pinterest", "reddit", "discord", "datadog", "mongodb", "gitlab", "affirm", "asana", "duolingo", "instacart", "brex", "samsara", "verkada", "waymo", "nuro", "spacex", "andurilindustries", "scaleai", "roblox", "twitch", "tenstorrent", "anthropic", "neuralink", "astranis", "relativity", "rocketlab", "figureai", "lightmatter", "lucidmotors", "epicgames", "riotgames", "axon", "formlabs", "dropbox", "airtable", "okta", "elastic", "twilio", "toast", "chime", "sofi", "gusto", "vercel", "flexport"],
+ "lever": ["palantir", "zoox"],
+ "ashby": ["openai", "ramp", "notion", "linear", "perplexity", "replit", "supabase", "harvey", "vanta", "elevenlabs", "sierra", "decagon", "lambda", "crusoe", "etched", "saronic"]
+}
