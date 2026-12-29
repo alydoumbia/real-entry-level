@@ -1,5 +1,6 @@
 __pycache__/
 data/raw.json
+data/model.joblib
 check.zip
 .venv/
 .DS_Store

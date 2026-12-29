@@ -3,6 +3,7 @@
   python pipeline/build.py            real postings
   python pipeline/build.py --sample   invented postings, for previewing offline
 """
+import csv
 import json
 import os
 import re
@@ -56,7 +57,10 @@ def main():
     if path.exists():
         import joblib
         model = joblib.load(path)
-    jobs = sorted(merge(filter(None, (process(j, model) for j in raw))), key=lambda j: j["posted"], reverse=True)
+    labels, path = {}, ROOT / "data/labels.csv"
+    if path.exists() and not sample:
+        labels = {r["id"]: r["label"] for r in csv.DictReader(path.open(encoding="utf-8"))}
+    jobs = sorted(merge(filter(None, (process(j, model, labels) for j in raw))), key=lambda j: j["posted"], reverse=True)
     ends = {"Winter": "04", "Spring": "06", "Summer": "09", "Fall": "12", "Autumn": "12"}
     over = lambda j: j.get("term") and f"{j['term'][-4:]}-{ends[j['term'].split()[0]]}" < date.today().isoformat()[:7]
     jobs = [j for j in jobs if not over(j)]  # drop internships whose season has passed

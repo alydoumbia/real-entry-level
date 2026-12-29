@@ -20,6 +20,8 @@ class Years(unittest.TestCase):
             ("Bachelor's degree in engineering; OR 2+ years of professional experience in lieu of a degree", 0), ("3+ years in platform security", 3),
             ("Bachelor's or Master's degree and 3+ years of experience", 3), ('<p class="[&>p]:inline">1+ years of experience</p>', 1),
             ("Bachelor's degree in science, or a STEM discipline and 1+ years of experience; or 3+ years of experience in lieu of a degree", 1),
+            ("5+ years of experience in engineering, ideally at a startup", 5), ("3+ years of experience, with Go strongly preferred", 3),
+            ("Ideally 3+ years of experience with Rust", None), ("4+ years delivering production systems", 4),
             ("A 4-year degree and hands-on experience", None), ("3+ years of experience.&nbsp;1+ years working in Go", 3)]:
             self.assertEqual(years(text)[0], want, text)
 

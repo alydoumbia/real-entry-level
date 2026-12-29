@@ -9,7 +9,7 @@ WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eigh
 
 NUM = r"(\d{1,2}|" + "|".join(WORDS) + r")(?:\s*\(\w+\))?"
 YEARS = re.compile(rf"\b{NUM}\s*(?:\+|plus\b|or more\b)?(?:\s*(?:-|–|—|to)\s*{NUM})?\s*\+?\s*(?:years?|yrs?)\b", re.I)
-CONTEXT = re.compile(r"experience|background|working|worked|building|developing|professional|industry|hands-on|expertise|(years?|yrs?) (in|of|with)\b", re.I)
+CONTEXT = re.compile(r"experience|background|working|worked|building|developing|professional|industry|hands-on|expertise|(years?|yrs?) (in|of|with|\w+ing)\b", re.I)
 NOT_A_REQUIREMENT = re.compile(
     r"(past|last|next) \w+ years|for (over|more than|nearly) \w+ years|years (old|ago|of age)|founded|anniversary|vesting"
     r"|[- ]years? (degree|program|contract)|our (team|founders|leaders)\b", re.I)
@@ -34,7 +34,7 @@ ENROLLED = re.compile(r"(currently|actively|must be) (enrolled|pursuing|working 
 RECENT_GRAD = re.compile(r"recent(ly)? (\w+ )?grad(uate|uated|uates|s)?\b|(pursuing or|have) received a degree", re.I)
 MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
 PROJECTS_COUNT = re.compile(r"intern(ship)?s?\b|co-?ops?\b|academic project|club|project work|extracurricular", re.I)
-SKIP = re.compile(r"high school|apprentice|\bwelder|\bbuyer\b|sourcing|technician|\boperator\b|facilities|supply chain|supplier|scheduler|\bcivil\b|(project|program|product) manage|construction|specialist|planner|coordinator|inspector|machinist|\bsales\b|recruit|account|solutions|marketing|counsel|customer|support", re.I)
+SKIP = re.compile(r"high school|\btutor\b|apprentice|\bwelder|\bbuyer\b|sourcing|technician|\boperator\b|facilities|supply chain|supplier|scheduler|\bcivil\b|(project|program|product) manage|construction|specialist|planner|coordinator|inspector|machinist|\bsales\b|recruit|account|solutions|marketing|counsel|customer|support", re.I)
 FIELDS = [
     ("Hardware", re.compile(r"hardware|embedded|firmware|fpga|asic|\brtl\b|silicon|electrical|\bpcb\b|\bsoc\b|design verification|analog|\bcpu\b", re.I)),
     ("ML and data", re.compile(r"machine learning|\bml\b|\bai\b|data (scien|engineer|analyst|analytics)|research (engineer|scien)|applied scien|deep learning|computer vision", re.I)),
@@ -69,6 +69,13 @@ def to_lines(raw):
 
 def number(s):
     return WORDS[s.lower()] if s.lower() in WORDS else int(s)
+
+
+def is_optional(sentence):
+    """'5+ years preferred' is optional. '5+ years, ideally at a startup' is not: only the startup part is."""
+    m = YEARS.search(sentence)
+    head = re.split(r"[,;(–—]| - |\bideally\b|\bpreferably\b", sentence[m.end():])[0] if m else ""
+    return bool(PREFERRED.search(sentence[:m.end()] + head)) if m else bool(PREFERRED.search(sentence))
 
 
 def lowest_years(sentence):
@@ -110,7 +117,7 @@ def years_asked(lines):
             n = lowest_years(s)
             if n is None:
                 continue
-            if pref_section or PREFERRED.search(s):
+            if pref_section or is_optional(s):
                 preferred = max(n, preferred or 0)
             elif required is None or n > required:
                 required, quote = n, s
@@ -176,12 +183,20 @@ def degree_needed(title, lines, quote, intern):
     return ""
 
 
+BOILERPLATE = re.compile(r"salary|compensation|benefits|401\(?k|equal opportunity|accommodation|veteran|insurance|paid time off|equity", re.I)
+
+
+def model_text(title, lines):
+    """What the model reads: the title and the short, job-specific lines."""
+    return "\n".join([title] + [l for l in lines if len(l) <= 300 and not BOILERPLATE.search(l)])
+
+
 def in_scope(job):
     """A US tech posting, at any level."""
     return bool(field_of(job["title"]) and regions(job["location"]) and not SKIP.search(job["title"]))
 
 
-def process(job, model=None):
+def process(job, model=None, labels=None):
     """Return the public record for a posting, or None if it is not for new grads or interns."""
     title = job["title"].strip()
     if not in_scope(job) or SENIOR.search(title):
@@ -192,8 +207,9 @@ def process(job, model=None):
     required, preferred, quote = years_asked(lines)
     if not intern:
         if required is None and not claims:
-            # Nothing states a level. Only keep it if the trained model is confident.
-            if model is None or model.predict_proba([text])[0][1] < 0.8:
+            # Nothing states a level. Use its label if it has one, else keep it only if the model is confident.
+            label = (labels or {}).get(job["id"])
+            if label == "0" or (label is None and (model is None or model.predict_proba([model_text(title, lines)])[0][1] < 0.8)):
                 return None
         if (required or 0) > 2:
             return None

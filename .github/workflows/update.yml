@@ -11,10 +11,13 @@ jobs:
     environment: {name: github-pages, url: "${{ steps.deploy.outputs.page_url }}"}
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
       - run: python tests/test_extract.py
+      - name: Train the model, once there are labels
+        run: if [ -f data/labels.csv ]; then python pipeline/train.py; fi
       - run: python pipeline/build.py
       - name: Save the new job list
         run: |
